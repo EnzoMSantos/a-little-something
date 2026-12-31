@@ -8,7 +8,7 @@ import { backdrop, fade, show } from './shared.js';
 const T = content.bakery;
 export default {
   id: 'bakery', enter: 'walk', toward: [50, 61], turnable: true,
-  assets: ['bakery-bg', 'curtain', 'lamp', 'cupboard-door', 'cup', 'parcel', 'gift-back', 'gift-front', 'gift-band', 'gift-lid', 'bow-left', 'bow-right', 'gift-cake', 'card', 'heart'],
+  assets: ['bakery-bg', 'curtain', 'lamp', 'cupboard-door', 'cup', 'lembas', 'gift-back', 'gift-front', 'gift-band', 'gift-lid', 'bow-left', 'bow-right', 'gift-cake', 'card', 'heart'],
   air: { motes: [26, 150, 1250], steam: [395, 1118] },
   build(ctx) {
     const room = ctx.layer(7), stuff = ctx.layer(13), type = ctx.layer(13);
@@ -21,7 +21,7 @@ export default {
     ctx.cup = put(room, 'cupboard-door', 958, 955, { sx: 1.16, sy: 0.92, pivot: [10, 120] }); ctx.ajar = false; ctx.swing = () => { ctx.ajar = !ctx.ajar; const o = { transform: 'scaleX(.2) skewY(-7deg)' }, s = { transform: 'none' }; to(ctx.cup, ctx.ajar ? [s, o] : [o, s], 1500); };
     zone(room, 860, 746, 192, 196, (x, y) => { ctx.swing(); if (ctx.ajar) air.fling('heart', x, y, 4, 80); });
     for (const [x, y, s, c] of [[540, 60, 0.8, ''], [905, 60, 0.62, 'b']]) { const l = put(stuff, 'lamp', x, y, { hang: true, s, sway: 0.7 }); let on = true; toy(l, () => { on = !on; h.style.visibility = on ? '' : 'hidden'; l.style.filter = on ? '' : 'brightness(.8)'; nudge(l, 5, 1800); }, [0, 0.35, 1, 1]); const h = el('div', `halo flicker ${c}`, stuff); h.style.cssText = `left:${x - 230 * s}px;top:${y + 60 * s}px;width:${460 * s}px;height:${420 * s}px`; }
-    const tea = put(stuff, 'cup', 400, 1216, { s: 0.92 }); toy(tea, () => { hop(tea, 16); air.fling('heart', 395, 1080, 3, 60); }); ctx.parcel = put(stuff, 'parcel', 1000, 1212, { s: 0.98 }); toy(ctx.parcel, (x, y) => { hop(ctx.parcel, 40); air.fling('petal', x, y - 40, 10, 130); });
+    let crumbs = 0; const tea = put(stuff, 'cup', 400, 1216, { s: 0.92 }); toy(tea, () => { hop(tea, 16); air.fling('heart', 395, 1080, 3, 60); }); ctx.parcel = put(stuff, 'lembas', 1000, 1212, { s: 0.98 }); toy(ctx.parcel, (x, y) => { hop(ctx.parcel, 26); air.fling('leafbit', x, y - 40, 7, 110); murmur(stuff, T.bread[crumbs++ % 2], 915, 1050, 'small dark'); });
     ctx.halo = el('div', 'halo', stuff); ctx.halo.style.cssText = 'left:300px;top:540px;width:800px;height:800px;opacity:0';
     const g = ctx.gift = el('div', '', stuff); g.style.cssText = 'position:absolute;left:0;top:0;width:1400px;height:1800px;transform-origin:700px 1205px';
     put(g, 'gift-back', 700, 1020); const peek = el('div', '', g); peek.style.cssText = 'position:absolute;left:380px;top:300px;width:640px;height:880px;overflow:hidden'; ctx.cake = put(peek, 'gift-cake', 320, 880, { s: 0.86 }); ctx.cake.style.opacity = 0;

@@ -3,16 +3,16 @@ import { SOFT, calm, to } from '../components/motion.js';
 import { air } from '../components/particles.js';
 import { el, put, toWorld, url, words, write } from '../components/stage.js';
 import { hop, murmur, toy, wiggle, zone } from '../components/toys.js';
-import { backdrop, blinks, cat, fade, CHIMIA, CHINOCA } from './shared.js';
+import { backdrop, blinks, cat, fade, moon, CHIMIA, CHINOCA } from './shared.js';
 
 const T = content.letter;
 export default {
   id: 'letter', enter: 'page',
-  assets: ['letter-bg', 'curtain', 'env-back', 'env-front', 'env-flap', 'env-flap-in', 'seal', 'paper', 'desk-vase', 'desk-ribbon', 'cup', 'macarons', 'heart', 'rose-pink', 'lavender-1', 'daisy-2', 'cosmos-pink', 'tulip-rose', ...CHIMIA, ...CHINOCA],
+  assets: ['letter-bg', 'moon', 'curtain', 'env-back', 'env-front', 'env-flap', 'env-flap-in', 'seal', 'paper', 'desk-vase', 'desk-ribbon', 'cup', 'macarons', 'heart', 'rose-pink', 'lavender-1', 'daisy-2', 'cosmos-pink', 'tulip-rose', ...CHIMIA, ...CHINOCA],
   air: { motes: [20, 200], steam: [1002, 1540], butterflies: [{ im: 'lilac', y: 470, cross: 105, once: true, s: 0.42, ry: 60, at: 0.3 }] },
   build(ctx) {
     const room = ctx.layer(6), desk = ctx.layer(11), near = ctx.layer(20, 'fg');
-    backdrop(room, 'letter-bg'); const sun = el('div', 'halo sunshift', room); sun.style.cssText = 'left:300px;top:100px;width:800px;height:900px;opacity:.4';
+    backdrop(room, 'letter-bg'); moon(room, 865, 270, 0.72); const sun = el('div', 'halo sunshift', room); sun.style.cssText = 'left:300px;top:100px;width:800px;height:900px;opacity:.4';
     // flowers outside, nodding at the window
     const out = el('div', '', room); out.style.cssText = 'position:absolute;left:334px;top:136px;width:732px;height:814px;overflow:hidden';
     [['daisy-2', 60, 0.7], ['tulip-rose', 150, 0.62], ['lavender-1', 250, 0.7], ['cosmos-pink', 500, 0.72], ['daisy-2', 600, 0.62], ['rose-pink', 690, 0.8]].forEach(([n, x, s]) => { const e = put(out, n, x, 900, { s, sway: 2.4 }); toy(e, (a, b) => { wiggle(e, 8); air.fling('petal', a, b, 6, 80); }, [0, 0, 1, 0.6]); });

@@ -3,7 +3,7 @@ import { to } from '../components/motion.js';
 import { el, fillText, put, words, write } from '../components/stage.js';
 import { air } from '../components/particles.js';
 import { toy, wiggle } from '../components/toys.js';
-import { backdrop, bed, bloom, fade, homely, names, show } from './shared.js';
+import { backdrop, bed, bloom, fade, homely, moon, names, show } from './shared.js';
 
 const T = content.opening;
 const far = [['tree-blossom', 285, 1235, 0.78, 0.7], ['tree-sage', 1165, 1200, 0.78, 0.7, 1], ['cypress', 1035, 1165, 0.62, 0.6], ['cypress', 500, 1160, 0.5, 0.6], ['tree-warm', 70, 1290, 0.95, 0.6], ['tree-blossom', 1370, 1330, 0.95, 0.6]];
@@ -15,11 +15,11 @@ const front = [
 
 export default {
   id: 'opening', enter: 'dissolve',
-  assets: ['opening-bg', 'cloud-1', 'cloud-2', 'cloud-3', 'cottage', 'cottage-lights', 'branch-blossom', 'branch-leaf', 'wisteria', 'tag', 'heart', 'music-on', 'music-off', 'leafcorner', ...names([...far, ...mid, ...front])],
+  assets: ['opening-bg', 'moon', 'cloud-1', 'cloud-2', 'cloud-3', 'cottage', 'cottage-lights', 'branch-blossom', 'branch-leaf', 'wisteria', 'tag', 'heart', 'music-on', 'music-off', 'leafcorner', ...names([...far, ...mid, ...front])],
   air: { motes: [22], petals: [5], butterflies: [{ im: 'rose', x: 480, y: 1010, s: 0.5, at: 2.5 }, { im: 'lilac', x: 930, y: 840, s: 0.42, at: 4 }, { im: 'gold', y: 1240, cross: 34, s: 0.55, ry: 90, at: 5 }] },
   build(ctx) {
     const sky = ctx.layer(5), land = ctx.layer(10), home = ctx.layer(14), near = ctx.layer(30, 'fg'), type = ctx.layer(7);
-    backdrop(sky, 'opening-bg');
+    backdrop(sky, 'opening-bg'); moon(sky, 1022, 405, 0.76, -185);
     ctx.clouds = [put(sky, 'cloud-1', 420, 330, { cls: 'cloud' }), put(sky, 'cloud-2', 950, 520, { cls: 'cloud b' }), put(sky, 'cloud-3', 200, 640, { cls: 'cloud c' })];
     ctx.trees = bed(land, far, 'rest');
     ctx.house = [put(home, 'cottage', 790, 1206, { s: 0.8 })];

@@ -12,7 +12,7 @@ const front = [['fern-1', 215, 1850, 1.15, 1.5], ['daisy-1', 330, 1860, 0.8, 2.8
 
 export default {
   id: 'cats', enter: 'page', turnable: true,
-  assets: ['nook-bg', 'cloud-1', 'cloud-2', 'cushion', 'stump', 'yarn', 'chinoca-sleep', 'ribbon', 'card', 'heart', 'branch-leaf', 'wisteria', ...CHIMIA, ...CHINOCA, ...names([...back, ...mid, ...front])],
+  assets: ['nook-bg', 'cloud-1', 'cloud-2', 'cushion', 'stump', 'yarn', 'ring', 'chinoca-sleep', 'ribbon', 'card', 'heart', 'branch-leaf', 'wisteria', ...CHIMIA, ...CHINOCA, ...names([...back, ...mid, ...front])],
   air: { motes: [16, 500], fireflies: [7, 900, 1500], petals: [4], butterflies: [{ im: 'gold', x: 800, y: 800, s: 0.5 }, { im: 'rose', y: 1050, cross: 32, s: 0.5, at: 7 }], bees: [{ x: 1060, y: 960, s: 0.4 }] },
   build(ctx) {
     const sky = ctx.layer(5), land = ctx.layer(10), stage = ctx.layer(16), near = ctx.layer(30, 'fg'), type = ctx.layer(6);
@@ -27,6 +27,10 @@ export default {
     // a ball of yarn to roll back and forth; both pretend not to care
     const yarn = put(stage, 'yarn', 905, 1535, { s: 0.85, pivot: [70, 68] }); let side = 0;
     toy(yarn, () => { const from = side, on = side ? 0 : 1; side = on; const at = (k) => ({ translate: `${k * -190}px 0`, rotate: `${k * -300}deg` }); to(yarn, [at(from), at(on)], calm ? 1 : 1500, { easing: 'cubic-bezier(.2,.7,.3,1)' }); air.burst(905 - from * 190, 1490, 6, 60); if (!b.busy) { b.look(on ? -13 : 4, 8); ctx.wait(1900).then(() => b.look(0, 0)); } }, [-0.1, -0.1, 1.1, 1.1]);
+
+    // something small and golden in the grass. Chimia has noticed.
+    const ring = put(stage, 'ring', 1015, 1425, { s: 0.8 });
+    toy(ring, () => { wiggle(ring, 9, 900); air.burst(1015, 1390, 12, 90); murmur(stage, T.ring, 905, 690, 'dark'); if (!b.busy) { b.look(9, 9); ctx.wait(2600).then(() => { if (!b.busy) b.look(0, 0); }); } }, [-0.3, -0.4, 1.3, 1.3]);
 
     put(near, 'wisteria', 250, -90, { hang: true, sway: 0.9, s: 0.9 }); put(near, 'branch-leaf', 1210, -50, { hang: true, sway: 1, flip: true, s: 0.95 });
     bed(near, front);

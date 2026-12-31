@@ -15,6 +15,8 @@
 .musichint{position:absolute;font:27px/1 Parisienne,cursive;color:#5f3f49;right:62px;top:calc(env(safe-area-inset-top) + 23px);text-shadow:0 0 8px #fbf1e2,0 0 4px #fbf1e2;pointer-events:none}
 .note{position:absolute;left:calc(700px - 390px*var(--f));top:150px;width:calc(780px*var(--f));height:calc(330px*var(--f));display:grid;place-items:center;opacity:0}
 .note .say{position:relative;width:80%}
+.runes{position:absolute;left:530px;top:975px;width:310px;text-align:center;opacity:0;font:italic 500 50px/1.05 'Cormorant Garamond',Georgia,serif;color:#f1eefa;text-shadow:0 0 16px #c9d2f5,0 0 6px #aebbea}
+.runes span{display:block}.runes svg{width:120px;height:60px;fill:#f1eefa;filter:drop-shadow(0 0 5px #b9c5f0)}
 .nametag{position:absolute;font:46px/1 Parisienne,cursive;color:#fff6ea;text-shadow:0 2px 0 rgba(90,58,67,.55),0 0 8px rgba(90,58,67,.5);transform:translateX(-50%)}
 .cat{position:absolute;width:540px;height:665px}
 .cat .art{pointer-events:none}

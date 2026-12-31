@@ -17,15 +17,17 @@ export default {
     backdrop(wall, 'door-bg'); put(wall, 'ivy', 250, -30, { hang: true, s: 1.25, sway: 0.5 }); put(wall, 'ivy', 1190, -60, { hang: true, s: 1.35, sway: 0.5, flip: true }); put(wall, 'ivy', 720, -330, { hang: true, s: 1.1, sway: 0.4 });
     put(wall, 'door-inside', 700, 1352);
     ctx.leafD = put(wall, 'door-leaf', 700, 1352, { pivot: [35, 330] });
+    // letters that only the moon can read
+    const runes = ctx.runes = el('div', 'runes', wall); runes.append(Object.assign(document.createElementNS('http://www.w3.org/2000/svg', 'svg'), {})); runes.firstChild.setAttribute('viewBox', '0 0 120 60'); runes.firstChild.innerHTML = '<path d="M66 8a22 22 0 1 0 0 44a27 27 0 0 1 0-44Z"/><path d="M86 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM22 24l1.6 4.6 4.6 1.6-4.6 1.6L22 36.400l-1.600-4.600-4.600-1.600 4.600-1.600Z"/>'; content.door.runes.forEach((t) => el('span', '', runes, t));
     ctx.seep = el('div', 'halo hide', wall); ctx.seep.style.cssText = 'left:300px;top:640px;width:800px;height:900px;opacity:0';
     put(wall, 'door-roses', 697, 1372, { s: 1.12, sway: 0.25 });
-    zone(wall, 535, 770, 330, 560, (x, y) => { if (!ctx.opened) { murmur(type, content.door.knock, x, y - 40); wiggle(ctx.leafD, 0.8, 500); } ctx.wait(ctx.opened ? 0 : 700).then(() => ctx.poke?.()); });
+    zone(wall, 535, 770, 330, 560, (x, y) => { if (!ctx.opened) { murmur(type, content.door.knock, x + 120, y - 330); wiggle(ctx.leafD, 0.8, 500); } ctx.wait(ctx.opened ? 0 : 700).then(() => ctx.poke?.()); });
     for (const [x, f] of [[345, true], [1055, false]]) { const l = put(wall, 'lantern', x, 1010, { s: 0.85, cls: f ? 'flicker' : 'flicker b', flip: f }); let on = true; toy(l, () => { on = !on; l.style.filter = on ? '' : 'brightness(.55) saturate(.5)'; wiggle(l, 5); if (on) air.burst(x, 930, 10, 80); }); }
     bed(mids, mid); put(mids, 'pots', 985, 1480, { s: 0.55 }); put(near, 'branch-leaf', 1230, -60, { hang: true, sway: 1, flip: true, s: 0.9 }); bed(near, front); ctx.sign = sign(type, content.door.title, 170);
   },
   async play(ctx) {
-    show(ctx.sign, 1500);
-    await ctx.until(8000); ctx.opened = true;
+    show(ctx.sign, 1500); ctx.wait(1300).then(() => fade(ctx.runes, 2200, 1));
+    await ctx.until(9000); ctx.opened = true; fade(ctx.runes, 700);
     to(ctx.seep, [{ opacity: 0 }, { opacity: 0.75 }], 3600);
     to(ctx.leafD, [{ transform: 'none' }, { transform: 'scaleX(.95) skewY(-1deg)', offset: 0.18 }, { transform: 'scaleX(.92) skewY(-1.5deg)', offset: 0.32 }, { transform: 'scaleX(.14) skewY(-9deg)' }], 3600, { easing: 'cubic-bezier(.45,0,.3,1)' });
     await ctx.wait(1500); air.burst(700, 1080, 20, 120); fade(ctx.sign, 1200); await ctx.wait(calm ? 800 : 1500);

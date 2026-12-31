@@ -1,12 +1,21 @@
 import { SOFT, calm, rand, to } from '../components/motion.js';
 import { air } from '../components/particles.js';
 import { el, put } from '../components/stage.js';
-import { plantToy, toy, wiggle } from '../components/toys.js';
+import { murmur, plantToy, toy, wiggle } from '../components/toys.js';
+import { content } from '../data/content.js';
 
 export const backdrop = (w, name) => put(w, name, 700, 1800, { cls: 'bg' });
 
 // A bed of plants: [name, x, y, scale, sway, flip]. Painted back to front.
 export const bed = (w, plants, cls = '') => plants.sort((a, b) => a[2] - b[2]).map(([n, x, y, s = 1, sway = 2, flip]) => { const e = put(w, n, x, y, { s, sway, flip, cls }); plantToy(e, n, s); return e; });
+
+// A pale moon in the daytime sky.
+let greeting = 0;
+export function moon(w, x, y, s = 0.8, dy = 70) {
+  const m = put(w, 'moon', x, y + 85 * s, { s });
+  toy(m, () => { if (!calm) m.animate({ scale: ['1', '1.09', '1'], filter: ['brightness(1)', 'brightness(1.08)', 'brightness(1)'] }, { duration: 1900, easing: 'ease-in-out' }); air.burst(x, y, 10, 80); murmur(w, content.moon[greeting++ % content.moon.length], Math.max(520, Math.min(880, x)), y + dy, 'dark small'); }, [0, 0, 1, 1]);
+  return m;
+}
 
 // The cottage: touch it and its windows go to sleep, or wake up again.
 export const homely = (house, glow, w) => { let on = true; toy(house, (x, y) => { on = !on; fade(glow, 700, on ? 1 : 0); wiggle(house, 0.7, 900); air.burst(x, y, 10, 90); }, [0.05, 0.25, 0.95, 0.97]); };

@@ -6,7 +6,8 @@ export const content = {
     button: 'abrir seu presentinho ♡',
     music: 'uma musiquinha?',
   },
-  garden: { title: 'O Pequeno Jardim', hint: 'pode tocar em tudo por aqui ♡' },
+  garden: { title: 'O Pequeno Jardim', hint: 'pode tocar em tudo por aqui ♡', burrow: 'já é hora do segundo café?' },
+  moon: ['a lua chegou mais cedo', 'veio só te ver', 'boa noite, lua ♡'],
   cats: {
     title: 'Chinoca & Chimia',
     hint: 'faz carinho na Chinoca ♡',
@@ -15,12 +16,14 @@ export const content = {
     secret: 'Tá bom… a Chimia gostou um pouquinho. Mas não conta pra ninguém.',
     purr: ['prrr…', 'miau ♡', 'prrrr…', 'mais!', 'ronrom…'],
     grumpy: ['hmpf.', 'não.', 'tsc.', 'de novo?'],
+    ring: 'meu… precioso.',
     petChinoca: 'Fazer carinho na Chinoca', petChimia: 'Tentar fazer carinho na Chimia',
   },
-  door: { title: 'A Confeitaria Secreta', knock: 'toc toc' },
+  door: { title: 'A Confeitaria Secreta', knock: 'toc toc', runes: ['diga “amiga”', 'e entre'] },
   bakery: {
     first: 'Pra menina mais doce, nos dias que pedem um pouquinho mais de doçura.',
     second: 'Infelizmente, ainda não descobri como mandar docinhos de verdade pela internet. Mas estou trabalhando nisso.',
+    bread: ['pão de viagem élfico', 'um pedacinho dura o dia todo'],
     cake: ['nham!', 'hmmm…', 'só mais um pedacinho', 'que delícia'],
   },
   letter: {
