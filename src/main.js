@@ -7,10 +7,11 @@ import './styles/global.css';
 import './styles/typography.css';
 import './styles/scenes.css';
 import './styles/animations.css';
-import { pace } from './data/content.js';
+import { content, pace } from './data/content.js';
 import { calm } from './components/motion.js';
 import { el, load, measure, release, url } from './components/stage.js';
 import { air, breathe, resize } from './components/particles.js';
+import { clearToys, touch } from './components/toys.js';
 import { parallax } from './components/parallax.js';
 import { music } from './components/audio.js';
 import { dissolve, leanIn, turnPage, walkIn } from './components/transitions.js';
@@ -35,12 +36,14 @@ function open(def) {
     alive: true, touched: 0,
     wait: (ms) => new Promise((ok) => { const id = setTimeout(() => { timers.delete(id); if (ctx.alive) ok(); }, ms); timers.add(id); }),
     layer: (d, cls = '') => { const l = el('div', `layer ${cls}`, root); l.dataset.d = d; return el('div', 'world', l); },
+    // resolves when she touches the thing the scene is waiting for, or by itself after a while
+    until: (ms) => Promise.race([ctx.wait(ms), new Promise((ok) => { ctx.poke = () => ok(); })]),
     touch: () => { ctx.touched = performance.now(); },
     close: () => { ctx.alive = false; timers.forEach(clearTimeout); },
   };
   def.build(ctx); return ctx;
 }
-const linger = (ms, ctx) => { clearTimeout(rest); if (!ms) return; rest = setTimeout(() => { if (!ctx.alive) return; const idle = performance.now() - ctx.touched; idle < 8000 ? linger(8000 - idle + 500, ctx) : go(at + 1); }, ms); };
+const linger = (ms, ctx) => { clearTimeout(rest); if (!ms) return; rest = setTimeout(() => { if (!ctx.alive) return; const idle = performance.now() - ctx.touched; idle < 11000 ? linger(11000 - idle + 500, ctx) : go(at + 1); }, ms); };
 
 async function go(i) {
   if (busy || i <= at && i !== at - 1 || i < 0 || i >= book.length) return;
@@ -51,7 +54,7 @@ async function go(i) {
   if (old) { air.hush(); old.close(); }
   const how = back ? 'dissolve' : def.enter;
   if (how === 'open') await leanIn(old.root, 50, 62);
-  const ctx = open(def); cur = ctx; at = i;
+  clearToys(); const ctx = open(def); cur = ctx; at = i;
   if (how === 'walk') await walkIn(old.root, ctx.root, ...def.toward); else if (how === 'dissolve') await dissolve(old?.root, ctx.root); else await turnPage(old.root, ctx.root);
   if (old) release(book[i + (back ? 1 : -1)].assets);
   air.start(def.air ?? {}); busy = false;
@@ -63,9 +66,10 @@ async function go(i) {
 
 const img = el('img', '', turn); img.src = url('leafcorner'); img.alt = '';
 turn.addEventListener('click', () => go(at + 1));
-let sx = 0, sy = 0;
-page.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; });
-page.addEventListener('pointerup', (e) => { const dx = e.clientX - sx; if (Math.abs(dx) < 60 || Math.abs(e.clientY - sy) > Math.abs(dx) * 0.7) return; if (dx < 0 && at > 0) go(at + 1); if (dx > 0 && at > 1) go(at - 1); });
+turn.setAttribute('aria-label', content.ui.turn); document.getElementById('music').setAttribute('aria-label', content.ui.play);
+let sx = 0, sy = 0, free = true;
+page.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; free = !e.target.closest('button'); });
+page.addEventListener('pointerup', (e) => { if (!free) return; const dx = e.clientX - sx; if (Math.hypot(dx, e.clientY - sy) < 14) { if (!busy && cur) { cur.touch(); touch(e.clientX, e.clientY); } return; } if (Math.abs(dx) < 60 || Math.abs(e.clientY - sy) > Math.abs(dx) * 0.7) return; if (dx < 0 && at > 0) go(at + 1); if (dx > 0 && at > 1) go(at - 1); });
 // Focusing a button may scroll a clipped box; the page of a book never scrolls.
 page.addEventListener('scroll', (e) => { e.target.scrollTop = 0; e.target.scrollLeft = 0; }, true);
 addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' && at > 0) go(at + 1); if (e.key === 'ArrowLeft' && at > 1) go(at - 1); });

@@ -1,21 +1,27 @@
-// Every word of the book lives here. "♡" is drawn as a small painted heart.
+// Todas as palavras do livrinho moram aqui. "♡" vira um coraçãozinho pintado.
 export const content = {
   opening: {
-    title: ['A little something', 'for you.'],
-    subtitle: 'Just a tiny place to make your day a little sweeter.',
-    button: 'open your little gift ♡',
-    music: 'a little music?',
+    title: ['Uma coisinha', 'pra você.'],
+    subtitle: 'Um cantinho pequenininho pra deixar o seu dia mais doce.',
+    button: 'abrir seu presentinho ♡',
+    music: 'uma musiquinha?',
   },
-  garden: { title: 'The Little Garden' },
+  garden: { title: 'O Pequeno Jardim', hint: 'pode tocar em tudo por aqui ♡' },
   cats: {
-    title: 'Chimia & Chinoca',
-    chimia: 'Chimia says you deserve extra cuddles today.',
-    chinoca: 'Chinoca has reviewed your situation and decided not to participate.',
+    title: 'Chinoca & Chimia',
+    hint: 'faz carinho na Chinoca ♡',
+    chinoca: 'A Chinoca disse que hoje você merece carinho em dobro.',
+    chimia: 'A Chimia analisou a sua situação e decidiu não participar.',
+    secret: 'Tá bom… a Chimia gostou um pouquinho. Mas não conta pra ninguém.',
+    purr: ['prrr…', 'miau ♡', 'prrrr…', 'mais!', 'ronrom…'],
+    grumpy: ['hmpf.', 'não.', 'tsc.', 'de novo?'],
+    petChinoca: 'Fazer carinho na Chinoca', petChimia: 'Tentar fazer carinho na Chimia',
   },
-  door: { title: 'The Secret Little Bakery' },
+  door: { title: 'A Confeitaria Secreta', knock: 'toc toc' },
   bakery: {
-    first: 'For the sweetest girl, on days that need a little extra sweetness.',
-    second: "Unfortunately, I haven't figured out how to send real sweets through the internet yet. I'm working on it.",
+    first: 'Pra menina mais doce, nos dias que pedem um pouquinho mais de doçura.',
+    second: 'Infelizmente, ainda não descobri como mandar docinhos de verdade pela internet. Mas estou trabalhando nisso.',
+    cake: ['nham!', 'hmmm…', 'só mais um pedacinho', 'que delícia'],
   },
   letter: {
     paragraphs: [
@@ -25,9 +31,11 @@ export const content = {
       'Você merece coisas bonitas, dias tranquilos, muitos docinhos e todo carinho do mundo.',
       'Um beijinho. ♡',
     ],
-    footer: 'Made with a little extra care, just for you. ♡',
+    kiss: 'mua!',
+    footer: 'Feito com um carinho a mais, só pra você. ♡',
   },
+  ui: { turn: 'Virar a página', play: 'Tocar música', pause: 'Pausar música' },
 };
 
-// How long each page rests before turning by itself (ms). She can also turn it with a tap or a swipe.
-export const pace = { garden: 17000, cats: 14000, bakery: 13000 };
+// Quanto tempo (ms) cada página descansa antes de virar sozinha. Se ela estiver brincando, a página espera.
+export const pace = { garden: 22000, cats: 16000, bakery: 18000 };

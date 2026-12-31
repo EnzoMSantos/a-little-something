@@ -1,8 +1,8 @@
-# A Little Something For You
+# Uma coisinha pra você
 
-*A tiny world, made with a little love.*
+*Um mundinho feito com carinho.*
 
-Um livrinho ilustrado para abrir no celular: abertura → jardim → Chimia e Chinoca → portinha → confeitaria → carta. É um site estático (HTML, CSS, JavaScript e Canvas 2D), sem servidor, conta ou serviço pago.
+Um livrinho ilustrado para abrir no celular, em que quase tudo responde ao toque: abertura → jardim → Chinoca (a feliz) e Chimia (a brava) → portinha → confeitaria → carta. É um site estático (HTML, CSS, JavaScript e Canvas 2D), sem servidor, conta ou serviço pago.
 
 ## 1. Instalar
 

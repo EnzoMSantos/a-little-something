@@ -2,6 +2,7 @@ import { content } from '../data/content.js';
 import { calm, to } from '../components/motion.js';
 import { air } from '../components/particles.js';
 import { el, put } from '../components/stage.js';
+import { murmur, toy, wiggle, zone } from '../components/toys.js';
 import { backdrop, bed, fade, names, show, sign } from './shared.js';
 
 const mid = [['bush-roses', 215, 1430, 0.85, 0.7], ['bush-hydrangea', 1200, 1430, 0.85, 0.7], ['foxglove', 340, 1440, 0.62, 1.8], ['hollyhock', 1075, 1440, 0.62, 1.5], ['lavender-1', 420, 1440, 0.5, 2.3], ['daisy-2', 990, 1440, 0.5, 2.5]];
@@ -18,13 +19,13 @@ export default {
     ctx.leafD = put(wall, 'door-leaf', 700, 1352, { pivot: [35, 330] });
     ctx.seep = el('div', 'halo hide', wall); ctx.seep.style.cssText = 'left:300px;top:640px;width:800px;height:900px;opacity:0';
     put(wall, 'door-roses', 697, 1372, { s: 1.12, sway: 0.25 });
-    put(wall, 'lantern', 345, 1010, { s: 0.85, cls: 'flicker', flip: true }); put(wall, 'lantern', 1055, 1010, { s: 0.85, cls: 'flicker b' });
+    zone(wall, 535, 770, 330, 560, (x, y) => { if (!ctx.opened) { murmur(type, content.door.knock, x, y - 40); wiggle(ctx.leafD, 0.8, 500); } ctx.wait(ctx.opened ? 0 : 700).then(() => ctx.poke?.()); });
+    for (const [x, f] of [[345, true], [1055, false]]) { const l = put(wall, 'lantern', x, 1010, { s: 0.85, cls: f ? 'flicker' : 'flicker b', flip: f }); let on = true; toy(l, () => { on = !on; l.style.filter = on ? '' : 'brightness(.55) saturate(.5)'; wiggle(l, 5); if (on) air.burst(x, 930, 10, 80); }); }
     bed(mids, mid); put(mids, 'pots', 985, 1480, { s: 0.55 }); put(near, 'branch-leaf', 1230, -60, { hang: true, sway: 1, flip: true, s: 0.9 }); bed(near, front); ctx.sign = sign(type, content.door.title, 170);
-    ctx.root.addEventListener('click', () => ctx.hurry?.());
   },
   async play(ctx) {
     show(ctx.sign, 1500);
-    await Promise.race([ctx.wait(4200), new Promise((ok) => { ctx.hurry = ok; })]);
+    await ctx.until(8000); ctx.opened = true;
     to(ctx.seep, [{ opacity: 0 }, { opacity: 0.75 }], 3600);
     to(ctx.leafD, [{ transform: 'none' }, { transform: 'scaleX(.95) skewY(-1deg)', offset: 0.18 }, { transform: 'scaleX(.92) skewY(-1.5deg)', offset: 0.32 }, { transform: 'scaleX(.14) skewY(-9deg)' }], 3600, { easing: 'cubic-bezier(.45,0,.3,1)' });
     await ctx.wait(1500); air.burst(700, 1080, 20, 120); fade(ctx.sign, 1200); await ctx.wait(calm ? 800 : 1500);

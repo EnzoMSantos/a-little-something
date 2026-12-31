@@ -22,6 +22,7 @@ const kinds = {
     if (p.once && Math.abs(drift) > wrap) { p.dead = true; return; }
     let x = p.x + Math.sin(q) * p.rx + Math.sin(q * 2.3 + 1) * p.rx * 0.3, y = p.y + Math.cos(q * 0.8) * p.ry + Math.sin(q * 3.1) * p.ry * 0.22;
     if (p.cross) x = a - 130 + ((drift + Math.sin(q * 2) * 40) % wrap + wrap) % wrap;
+    const want = lure && now < lure.until ? 1 : 0; p.near = (p.near || 0) + (want - (p.near || 0)) * Math.min(1, dt * (want ? 1.5 : 0.7)); if (lure && p.near > 0.01) { const e = p.near * p.near * (3 - 2 * p.near) * 0.92; x += (lure.x + Math.sin(q * 5 + p.p) * 55 - x) * e; y += (lure.y - 40 + Math.cos(q * 6 + p.p) * 40 - y) * e; }
     y += Math.sin(p.fl) * 3;
     const dx = p.lx == null ? 0 : x - p.lx, dy = p.lx == null ? 0 : y - p.ly; p.lx = x; p.ly = y;
     if (Math.abs(dx) < 60) { p.vx = (p.vx || 0) * 0.94 + dx * 0.06; p.vy = (p.vy || 0) * 0.94 + dy * 0.06; }
@@ -33,10 +34,12 @@ const kinds = {
   },
   bee(p, t) { const q = t * p.f + p.p, hover = Math.sin(q * 0.5) > 0.6 ? 0.25 : 1; const x = p.x + Math.sin(q) * p.rx + Math.sin(q * 2.7) * 14 * hover, y = p.y + Math.sin(q * 2) * p.ry + Math.sin(t * 9 + p.p) * 2.5, dir = Math.cos(q) >= 0 ? 1 : -1; p.d = (p.d ?? dir) + (dir - (p.d ?? dir)) * 0.09; c.save(); c.globalAlpha = 1; c.translate(x, y); c.scale((Math.abs(p.d) < 0.15 ? 0.15 * dir : p.d) * p.s, p.s); c.rotate(Math.cos(q * 2) * 0.16); c.drawImage(art.bee, -55, -45, 110, 90); c.restore(); },
   steam(p, t) { const k = (t * p.v + p.p) % 1, y = p.y - k * 190, x = p.x + Math.sin(k * 6 + p.p * 9 + t * 0.4) * (8 + 24 * k); glow(STEAM, x, y, 16 + 36 * k, Math.sin(Math.PI * k) * 0.26); },
+  bit(p, t, dt, age) { const k = (age - p.at) / p.life; if (k < 0) return; if (k > 1) { p.dead = true; return; } p.vx *= 0.975; p.vy = p.vy * 0.975 + p.g * dt; p.x += (p.vx + Math.sin(t * 2 + p.p) * 16) * dt; p.y += p.vy * dt; const w = art[p.im].naturalWidth * p.s, h = art[p.im].naturalHeight * p.s; c.save(); c.globalAlpha = Math.min(1, k * 8, (1 - k) * 2.5); c.translate(p.x, p.y); if (p.im === 'heart') c.rotate(Math.sin(t * 1.6 + p.p) * 0.3); else { c.rotate(t * p.f * 3 + p.p); c.scale(1, 0.45 + 0.55 * Math.abs(Math.sin(t * p.f * 4 + p.p))); } c.drawImage(art[p.im], -w / 2, -h / 2, w, h); c.restore(); },
+  drop(p, t, dt, age) { const k = (age - p.at) / p.life; if (k < 0) return; if (k > 1) { p.dead = true; return; } p.vy += 520 * dt; p.x += p.vx * dt; p.y += p.vy * dt; glow(STEAM, p.x, p.y, p.r * 1.8, 0.9 * (1 - k * k)); },
   spark(p, t, dt, age) { const k = (age - p.at) / p.life; if (k < 0) return; if (k > 1) { p.dead = true; return; } p.vx *= 0.985; p.vy = p.vy * 0.985 + 14 * dt; p.x += p.vx * dt; p.y += p.vy * dt; const a = Math.sin(Math.PI * Math.sqrt(k)) * (0.75 + 0.25 * Math.sin(t * 8 + p.p)); glow(GOLD, p.x, p.y, p.r * 2.4, a * 0.55); glow(CREAM, p.x, p.y, p.r * 0.75, a); },
 };
 
-let born = 0, now = 0;
+let born = 0, now = 0, lure = null;
 const n = (k) => Math.max(1, Math.round(k * tier));
 const add = (k, count, make) => { for (let i = 0; i < count; i++) list.push({ k, p: rand(0, 6.28), f: rand(0.25, 0.6), ...make(i) }); };
 const recipe = {
@@ -48,15 +51,18 @@ const recipe = {
   steam: (x, y) => add('steam', 9, (i) => ({ x, y, p: i / 9, v: 0.13 })),
 };
 export const air = {
-  start(mix) { list = []; born = now; if (!calm) for (const [k, v] of Object.entries(mix)) recipe[k](...(k === 'butterflies' || k === 'bees' ? [v] : [].concat(v))); cv.style.opacity = 1; },
+  start(mix) { list = []; lure = null; born = now; if (!calm) for (const [k, v] of Object.entries(mix)) recipe[k](...(k === 'butterflies' || k === 'bees' ? [v] : [].concat(v))); cv.style.opacity = 1; },
   add(mix) { if (!calm) for (const [k, v] of Object.entries(mix)) { const from = list.length; recipe[k](...(k === 'butterflies' || k === 'bees' ? [v] : [].concat(v))); for (const p of list.slice(from)) if (p.at) p.at += now - born; } },
   hush() { cv.style.opacity = 0; },
+  call(x, y) { lure = { x, y, until: now + 3.5 }; },
+  fling(im, x, y, count = 6, reach = 90) { if (!calm) add('bit', n(count), () => { const a = rand(-2.9, -0.2), v = rand(0.4, 1) * reach, heart = im === 'heart'; return { im, x: x + rand(-26, 26), y: y + rand(-16, 10), vx: Math.cos(a) * v, vy: Math.sin(a) * v * (heart ? 1.25 : 1), g: heart ? -26 : 62, s: heart ? rand(0.42, 0.8) : rand(0.65, 1.1), life: rand(1.6, 2.9), at: now - born + rand(0, 0.25) }; }); },
+  splash(x, y) { if (!calm) add('drop', n(20), () => ({ x: x + rand(-20, 20), y, vx: rand(-130, 130), vy: rand(-330, -150), r: rand(4, 9), life: rand(0.6, 1), at: now - born + rand(0, 0.2) })); },
   burst(x, y, count = 26, reach = 150) { if (!calm) add('spark', n(count), () => { const a = rand(-3.0, -0.14), v = rand(0.25, 1) * reach; return { x: x + rand(-40, 40), y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: rand(6, 13), life: rand(1.5, 3.4), at: now - born + rand(0, 0.7) }; }); },
 };
 
 let slow = 0, frames = 0, sum = 0;
 export async function breathe() {
-  const names = ['wing-rose', 'wing-lilac', 'wing-gold', 'wing-blue', 'bee', 'petal', 'leafbit'];
+  const names = ['wing-rose', 'wing-lilac', 'wing-gold', 'wing-blue', 'bee', 'petal', 'leafbit', 'heart'];
   (await load(names)).forEach((im, i) => { art[names[i]] = im; });
   if (calm) return;
   tick((t, dt) => {

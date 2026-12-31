@@ -1,10 +1,15 @@
 import { SOFT, calm, rand, to } from '../components/motion.js';
+import { air } from '../components/particles.js';
 import { el, put } from '../components/stage.js';
+import { plantToy, toy, wiggle } from '../components/toys.js';
 
 export const backdrop = (w, name) => put(w, name, 700, 1800, { cls: 'bg' });
 
 // A bed of plants: [name, x, y, scale, sway, flip]. Painted back to front.
-export const bed = (w, plants, cls = '') => plants.sort((a, b) => a[2] - b[2]).map(([n, x, y, s = 1, sway = 2, flip]) => put(w, n, x, y, { s, sway, flip, cls }));
+export const bed = (w, plants, cls = '') => plants.sort((a, b) => a[2] - b[2]).map(([n, x, y, s = 1, sway = 2, flip]) => { const e = put(w, n, x, y, { s, sway, flip, cls }); plantToy(e, n, s); return e; });
+
+// The cottage: touch it and its windows go to sleep, or wake up again.
+export const homely = (house, glow, w) => { let on = true; toy(house, (x, y) => { on = !on; fade(glow, 700, on ? 1 : 0); wiggle(house, 0.7, 900); air.burst(x, y, 10, 90); }, [0.05, 0.25, 0.95, 0.97]); };
 
 // Plants grow in, one after another, from the ground up.
 export const bloom = (els, start = 0, gap = 70) => els.forEach((e, i) => {
@@ -22,24 +27,30 @@ export const fade = (e, ms = 900, a = 0) => to(e, { opacity: a }, ms);
 export const names = (list) => [...new Set(list.map((p) => p[0]))];
 
 // ---- the two cats, assembled from their painted parts: identical wherever they appear ----
-export const CHIMIA = ['chimia-body', 'chimia-head', 'chimia-head-shut', 'chimia-tail'], CHINOCA = ['chinoca-body', 'chinoca-head', 'chinoca-head-shut', 'chinoca-pupils', 'chinoca-tail', 'chinoca-back'];
+export const CHINOCA = ['chinoca-body', 'chinoca-head', 'chinoca-head-shut', 'chinoca-tail'], CHIMIA = ['chimia-body', 'chimia-head', 'chimia-head-shut', 'chimia-pupils', 'chimia-tail', 'chimia-back'];
 export function cat(world, who, x, y, s) {
   const box = el('div', 'cat', world); Object.assign(box.style, { left: `${x - 270}px`, top: `${y - 632}px`, transform: `scale(${s})`, transformOrigin: '270px 632px' });
-  const blue = who === 'chimia', rig = el('div', 'rig', box); rig.style.cssText = 'position:absolute;inset:0;transform-origin:50% 95%';
+  const sweet = who === 'chinoca', rig = el('div', 'rig', box); rig.style.cssText = 'position:absolute;inset:0;transform-origin:50% 95%';
   const front = el('div', '', rig); front.style.cssText = 'position:absolute;inset:0;transform-origin:50% 95%';
-  put(front, `${who}-tail`, 531, 628, { cls: `tail ${blue ? '' : 'cross'}`, pivot: [40, 290] });
-  const body = el('div', `breath ${blue ? 'slow' : ''}`, front); body.style.cssText = 'position:absolute;inset:0;transform-origin:50% 95%';
+  put(front, `${who}-tail`, 531, 628, { cls: `tail ${sweet ? '' : 'cross'}`, pivot: [40, 290] });
+  const body = el('div', `breath ${sweet ? 'slow' : ''}`, front); body.style.cssText = 'position:absolute;inset:0;transform-origin:50% 95%';
   put(body, `${who}-body`, 270, 665);
   const turn = el('div', '', body); turn.style.cssText = 'position:absolute;inset:0;transform-origin:270px 285px';
-  const head = el('div', blue ? 'nod' : '', turn); head.style.cssText = 'position:absolute;inset:0;transform-origin:270px 285px';
+  const head = el('div', sweet ? 'nod' : '', turn); head.style.cssText = 'position:absolute;inset:0;transform-origin:270px 285px';
   const open = el('div', '', head); open.style.cssText = 'position:absolute;inset:0';
-  put(open, `${who}-head`, 270, 380); const pupils = blue ? null : put(open, 'chinoca-pupils', 270, 380);
+  put(open, `${who}-head`, 270, 380); const pupils = sweet ? null : put(open, 'chimia-pupils', 270, 380);
   const shut = put(head, `${who}-head-shut`, 270, 380); shut.style.opacity = 0;
   let back = null;
-  if (!blue) { back = el('div', '', rig); back.style.cssText = 'position:absolute;inset:0;opacity:0;transform-origin:50% 95%'; put(back, 'chinoca-tail', 531, 628, { cls: 'tail cross', pivot: [40, 290] }); put(back, 'chinoca-back', 270, 665); }
+  if (!sweet) { back = el('div', '', rig); back.style.cssText = 'position:absolute;inset:0;opacity:0;transform-origin:50% 95%'; put(back, 'chimia-tail', 531, 628, { cls: 'tail cross', pivot: [40, 290] }); put(back, 'chimia-back', 270, 665); }
   if (pupils) pupils.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)';
   const eyes = (closed) => { shut.style.opacity = closed ? 1 : 0; open.style.opacity = closed ? 0 : 1; };
   return { box, rig, front, back, turn, eyes, look: (dx, dy = 0) => { if (pupils) pupils.style.transform = `translate(${dx}px,${dy}px)`; } };
+}
+// Paper-puppet turn: she narrows, and what comes round is her other side.
+export async function spin(from, onto) {
+  await to(from, [{ transform: 'none' }, { transform: calm ? 'none' : 'scaleX(.12) skewY(2deg)' }], 520, { easing: 'cubic-bezier(.5,0,.8,.5)' });
+  from.style.opacity = 0; onto.style.opacity = 1;
+  await to(onto, [{ transform: calm ? 'none' : 'scaleX(.12) skewY(-2deg)' }, { transform: 'none' }], 700, { easing: SOFT });
 }
 // Slow, contented blinks at irregular moments.
 export async function blinks(ctx, c, lo, hi, closed) { while (ctx.alive) { await ctx.wait(rand(lo, hi)); if (c.busy) continue; c.eyes(true); await ctx.wait(closed); if (!c.busy) c.eyes(false); } }

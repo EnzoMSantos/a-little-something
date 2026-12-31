@@ -18,11 +18,13 @@
 .nametag{position:absolute;font:46px/1 Parisienne,cursive;color:#fff6ea;text-shadow:0 2px 0 rgba(90,58,67,.55),0 0 8px rgba(90,58,67,.5);transform:translateX(-50%)}
 .cat{position:absolute;width:540px;height:665px}
 .cat .art{pointer-events:none}
-.cat button{position:absolute;inset:0 60px 30px;pointer-events:auto}
-.purr{position:absolute;font:52px/1 Parisienne,cursive;color:#fff3e2;text-shadow:0 0 10px #303D59,0 0 5px #303D59;opacity:0}
+.cat button{touch-action:none;position:absolute;inset:0 60px 30px;pointer-events:auto}
+.murmur{position:absolute;white-space:nowrap;pointer-events:none;font:60px/1 Parisienne,cursive;color:#fff6ea;text-shadow:0 0 12px #5a3a43,0 0 6px #5a3a43,0 2px 2px #5a3a43}
+.murmur.dark{color:#754E57;text-shadow:0 0 12px #fff8ea,0 0 6px #fff8ea,0 0 3px #fff8ea,0 0 2px #fff8ea}.murmur.small{font-size:46px}
+.hint{top:205px;font-size:calc(54px*var(--f))!important;text-shadow:0 0 14px #fbf1e2,0 0 7px #fbf1e2,0 0 3px #fbf1e2}
 .scene-bakery .card{position:absolute;left:calc(700px - 390px*var(--f));top:1268px;width:calc(780px*var(--f));height:470px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;opacity:0;padding:34px calc(74px*var(--f)) 44px}
 .scene-bakery .card p{position:relative}
-.scene-bakery .say{font-size:calc(44px*(.45 + var(--f)*.55))}.scene-bakery .aside{font-size:calc(36px*(.45 + var(--f)*.55));width:calc(600px*(.7 + var(--f)*.3))}
+.scene-bakery .say{font-size:calc(44px*(.45 + var(--f)*.55))}.scene-bakery .aside{font-size:calc(36px*(.45 + var(--f)*.55));width:calc(672px*(.8 + var(--f)*.2));max-width:104%}
 .sheet{position:absolute;transform-origin:50% 60%;left:calc(700px - 395px*var(--f));top:calc(262px - (var(--f) - 1)*600px);width:calc(790px*var(--f));height:calc(1130px*var(--f));opacity:0}
 .fold{position:absolute;left:0;width:100%;height:33.5%;overflow:hidden}.fold img{position:absolute;left:0;width:100%;height:298.5%;max-width:none}
 .fold::after{content:'';position:absolute;inset:0 2%;background:linear-gradient(rgba(150,105,85,.13),rgba(150,105,85,0) 20%,rgba(150,105,85,0) 84%,rgba(150,105,85,.09))}

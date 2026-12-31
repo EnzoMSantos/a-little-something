@@ -1,7 +1,9 @@
 import { content } from '../data/content.js';
 import { to } from '../components/motion.js';
 import { el, fillText, put, words, write } from '../components/stage.js';
-import { backdrop, bed, bloom, fade, names, show } from './shared.js';
+import { air } from '../components/particles.js';
+import { toy, wiggle } from '../components/toys.js';
+import { backdrop, bed, bloom, fade, homely, names, show } from './shared.js';
 
 const T = content.opening;
 const far = [['tree-blossom', 285, 1235, 0.78, 0.7], ['tree-sage', 1165, 1200, 0.78, 0.7, 1], ['cypress', 1035, 1165, 0.62, 0.6], ['cypress', 500, 1160, 0.5, 0.6], ['tree-warm', 70, 1290, 0.95, 0.6], ['tree-blossom', 1370, 1330, 0.95, 0.6]];
@@ -21,9 +23,10 @@ export default {
     ctx.clouds = [put(sky, 'cloud-1', 420, 330, { cls: 'cloud' }), put(sky, 'cloud-2', 950, 520, { cls: 'cloud b' }), put(sky, 'cloud-3', 200, 640, { cls: 'cloud c' })];
     ctx.trees = bed(land, far, 'rest');
     ctx.house = [put(home, 'cottage', 790, 1206, { s: 0.8 })];
-    const glow = el('div', 'hide', home); put(glow, 'cottage-lights', 790, 1206, { s: 0.8, cls: 'flicker' }); ctx.glow = glow;
+    const glow = el('div', 'hide', home); put(glow, 'cottage-lights', 790, 1206, { s: 0.8, cls: 'flicker' }); ctx.glow = glow; homely(ctx.house[0], glow);
     ctx.mid = bed(home, mid, 'rest');
     ctx.branches = [put(near, 'wisteria', 270, -60, { hang: true, sway: 0.9, s: 0.92 }), put(near, 'branch-blossom', 1190, -40, { hang: true, sway: 1, flip: true, s: 0.95 })];
+    ctx.branches.forEach((b) => toy(b, (x, y) => { wiggle(b, 3, 1500); air.fling('petal', x, y, 12, 90); }));
     ctx.flowers = bed(near, front);
     ctx.title = words(type, 'h1', 'title mid', T.title.join(' ')); ctx.title.setAttribute('aria-label', T.title.join(' '));
     // keep the two written lines together
