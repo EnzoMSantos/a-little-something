@@ -1,0 +1,24 @@
+{
+  "name": "a-little-something",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "paint": "node tools/paint/bake.mjs",
+    "compose": "node tools/music/compose.mjs"
+  },
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^6.0.2",
+    "@fontsource/la-belle-aurore": "^6.0.0",
+    "@fontsource/lora": "^6.0.2",
+    "@fontsource/parisienne": "^6.0.0"
+  }
+}

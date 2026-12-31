@@ -1,0 +1,11 @@
+/* Sizes are in paint units: they scale with the page. --f enlarges words on short screens. */
+.title{font:500 calc(107px*var(--f))/.92 'Cormorant Garamond',Georgia,serif;letter-spacing:-.018em;color:#5f3f49;text-align:center;text-shadow:0 0 26px #fbf1e2,0 0 12px #fbf1e2}
+.subtitle{font:italic 400 calc(43px*var(--f))/1.32 Lora,Georgia,serif;color:#6b4a52;text-align:center;text-shadow:0 0 16px #fbf1e2,0 0 8px #fbf1e2}
+.hand{font:400 calc(58px*var(--f))/1.1 Parisienne,cursive;color:#5f3f49}
+.chapter{font:italic 500 calc(62px*var(--f))/1 'Cormorant Garamond',Georgia,serif;color:#5f3f49;white-space:nowrap}
+.say{font:italic 400 calc(44px*var(--f))/1.36 Lora,Georgia,serif;color:#5a3a43;text-align:center;text-wrap:balance}
+.aside{font:italic 400 calc(36px*var(--f))/1.36 Lora,Georgia,serif;color:#7a5a5c;text-align:center;text-wrap:pretty}
+.ink{font:400 calc(50.5px*var(--f))/1.27 'La Belle Aurore',cursive;color:#4a3442;-webkit-text-stroke:.9px #4a3442}
+.foot{font:italic 500 calc(41px*var(--f))/1.2 'Cormorant Garamond',Georgia,serif;color:#5a3a43;text-align:center;text-shadow:0 0 12px #fdf5e8,0 0 6px #fdf5e8}
+.words{opacity:0}.words span{display:inline-block}
+.heart{display:inline-block;height:.72em;width:auto;vertical-align:-.04em;margin:0 .06em}

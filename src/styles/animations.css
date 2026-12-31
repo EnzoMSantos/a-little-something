@@ -1,0 +1,20 @@
+/* Three uneven winds. Every plant gets its own duration, delay and reach. */
+.sway{animation:wind1 9s ease-in-out infinite;will-change:transform}
+.sway.wind2{animation-name:wind2}.sway.wind3{animation-name:wind3}
+@keyframes wind1{0%,100%{transform:rotate(calc(var(--a)*-.6))}22%{transform:rotate(calc(var(--a)*.7)) skewX(.4deg)}41%{transform:rotate(calc(var(--a)*.1))}68%{transform:rotate(var(--a)) skewX(.7deg)}84%{transform:rotate(calc(var(--a)*-.1))}}
+@keyframes wind2{0%,100%{transform:rotate(calc(var(--a)*.35))}31%{transform:rotate(calc(var(--a)*-.8)) skewX(-.5deg)}52%{transform:rotate(calc(var(--a)*.2))}77%{transform:rotate(calc(var(--a)*.95)) skewX(.6deg)}}
+@keyframes wind3{0%,100%{transform:rotate(0)}18%{transform:rotate(calc(var(--a)*.5))}47%{transform:rotate(calc(var(--a)*-.7)) skewX(-.6deg)}63%{transform:rotate(calc(var(--a)*-.25))}81%{transform:rotate(calc(var(--a)*.85)) skewX(.5deg)}}
+.cloud{animation:drift 150s linear infinite}.cloud.b{animation-duration:210s}.cloud.c{animation-duration:180s}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(420px)}}
+.flicker{animation:flicker 7s ease-in-out infinite}.flicker.b{animation-duration:9.3s;animation-delay:-4s}
+@keyframes flicker{0%,100%{opacity:.92}17%{opacity:.78}29%{opacity:.95}53%{opacity:.84}71%{opacity:1}86%{opacity:.88}}
+.sunshift{animation:sun 16s ease-in-out infinite alternate}@keyframes sun{from{opacity:.25}to{opacity:.8}}
+.breath{animation:breath 4.6s ease-in-out infinite}.breath.slow{animation-duration:5.9s}
+@keyframes breath{0%,100%{transform:scale(1)}45%{transform:scale(1.008,1.018)}}
+.tail{animation:tail 6.4s ease-in-out infinite}.tail.cross{animation-name:tailcross;animation-duration:4.7s}
+@keyframes tail{0%,100%{transform:rotate(-4deg)}35%{transform:rotate(6deg)}60%{transform:rotate(1deg)}78%{transform:rotate(7deg)}}
+@keyframes tailcross{0%,46%,100%{transform:rotate(0)}10%{transform:rotate(9deg)}19%{transform:rotate(-5deg)}28%{transform:rotate(5deg)}66%{transform:rotate(-4deg)}}
+.nod{animation:nod 7.7s ease-in-out infinite}@keyframes nod{0%,100%{transform:rotate(-1.4deg)}48%{transform:rotate(1.8deg) translateY(2px)}}
+.beckon{animation:beckon 5.4s ease-in-out infinite}@keyframes beckon{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.1deg) translateY(-5px)}}
+.lite .rest,.still .sway,.still .layer *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.cloud,.flicker,.sunshift,.breath,.tail,.nod,.beckon{animation:none!important}}

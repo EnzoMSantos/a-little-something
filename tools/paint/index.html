@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf8><body style="margin:0;background:#F5EBDD">
+<svg width=0 height=0 style="position:absolute"><filter id=hand x=-5% y=-5% width=110% height=110% color-interpolation-filters=sRGB>
+<feTurbulence type=fractalNoise baseFrequency=.018 numOctaves=2 seed=3 result=a /><feTurbulence type=fractalNoise baseFrequency=.22 numOctaves=2 seed=8 result=b />
+<feDisplacementMap in=SourceGraphic in2=a scale=5 xChannelSelector=R yChannelSelector=G result=m /><feDisplacementMap in=m in2=b scale=3.2 xChannelSelector=G yChannelSelector=B /></filter></svg>
+<script type=module>
+import * as E from './engine.js';
+for (const m of ['flora','places','creatures','objects']) { try { await import(`./${m}.js`); } catch (e) { console.error(m, e.message); } }
+window.list = () => Object.keys(E.arts);
+window.bake = (n, q) => { const o = E.render(n), A = E.arts[n]; return { url: o.canvas.toDataURL('image/webp', q ?? A.q ?? .86), meta: o.meta, dir: A.dir ?? 'misc' }; };
+window.ready = true;
+</script>
