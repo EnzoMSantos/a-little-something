@@ -13,7 +13,7 @@ export const bed = (w, plants, cls = '') => plants.sort((a, b) => a[2] - b[2]).m
 let greeting = 0;
 export function moon(w, x, y, s = 0.8, dy = 70) {
   const m = put(w, 'moon', x, y + 85 * s, { s });
-  toy(m, () => { if (!calm) m.animate({ scale: ['1', '1.09', '1'], filter: ['brightness(1)', 'brightness(1.08)', 'brightness(1)'] }, { duration: 1900, easing: 'ease-in-out' }); air.burst(x, y, 10, 80); murmur(w, content.moon[greeting++ % content.moon.length], Math.max(520, Math.min(880, x)), y + dy, 'dark small'); }, [0, 0, 1, 1]);
+  toy(m, () => { if (!calm) m.animate({ scale: ['1', '1.09', '1'], filter: ['brightness(1)', 'brightness(1.08)', 'brightness(1)'] }, { duration: 1900, easing: 'ease-in-out' }); air.burst(x, y, 10, 80); murmur(w, content.moon[greeting++ % content.moon.length], dy < 0 ? 690 : Math.max(520, Math.min(880, x)), y + dy, 'dark small'); }, [0, 0, 1, 1]);
   return m;
 }
 
